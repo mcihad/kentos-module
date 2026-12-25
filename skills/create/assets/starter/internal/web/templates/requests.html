@@ -1,0 +1,43 @@
+{{define "title"}}Talepler{{end}}
+{{define "content"}}
+{{- with .Data}}
+<div class="bar">
+  <form method="get" action="/requests" role="search">
+    <input type="search" name="words" value="{{.Filter.Words}}" placeholder="Konuda ve açıklamada ara" aria-label="Aranan metin">
+    <select name="state" aria-label="Durum">
+      <option value="">Bütün durumlar</option>
+      {{- range .States}}
+      <option value="{{.}}"{{if eq . $.Data.Filter.State}} selected{{end}}>{{state .}}</option>
+      {{- end}}
+    </select>
+    <button class="quiet">Ara</button>
+  </form>
+  <a class="button" href="/requests/new">Talep ekle</a>
+</div>
+{{- if .Requests}}
+<div class="table">
+  <table>
+    <thead><tr><th>No</th><th>Konu</th><th>Durum</th><th>Ekleyen</th><th>Eklenme</th></tr></thead>
+    <tbody>
+      {{- range .Requests}}
+      <tr>
+        <td>{{.ID}}</td>
+        <td><a href="/requests/{{.ID}}">{{.Title}}</a></td>
+        <td><span class="state {{.State}}">{{state .State}}</span></td>
+        <td>{{.OwnerName}}</td>
+        <td>{{date .CreatedAt}}</td>
+      </tr>
+      {{- end}}
+    </tbody>
+  </table>
+</div>
+<nav class="pages" aria-label="Liste sayfaları">
+  {{- with .Previous}}<a href="{{.}}">Önceki</a>{{end}}
+  <span>{{.Total}} kayıt, sayfa {{.Filter.Page}} / {{.Pages}}</span>
+  {{- with .Next}}<a href="{{.}}">Sonraki</a>{{end}}
+</nav>
+{{- else}}
+<p class="empty">{{if or .Filter.Words .Filter.State}}Bu aramaya uyan talep yok.{{else}}Henüz talep yok.{{end}}</p>
+{{- end}}
+{{- end}}
+{{end}}

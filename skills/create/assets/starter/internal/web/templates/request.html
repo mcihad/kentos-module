@@ -1,0 +1,27 @@
+{{define "title"}}{{if .Data.ID}}Talep {{.Data.ID}}{{else}}Yeni talep{{end}}{{end}}
+{{define "content"}}
+{{- with .Data}}
+<form class="card" method="post" action="/requests/{{if .ID}}{{.ID}}{{else}}new{{end}}">
+  <input type="hidden" name="version" value="{{.Version}}">
+  <label>Konu <input name="title" value="{{.Title}}" maxlength="200" required></label>
+  <label>Açıklama <textarea name="description" rows="8" maxlength="5000">{{.Description}}</textarea></label>
+  {{- if .ID}}
+  <label>Durum
+    <select name="state">
+      {{- range .States}}
+      <option value="{{.}}"{{if eq . $.Data.State}} selected{{end}}>{{state .}}</option>
+      {{- end}}
+    </select></label>
+  <small>{{.OwnerName}} ekledi: {{date .CreatedAt}}. Son değişiklik: {{date .ChangedAt}}.</small>
+  {{- end}}
+  <div class="actions"><button>Kaydet</button> <a href="/requests">Vazgeç</a></div>
+</form>
+{{- if and .ID $.User.IsAdmin}}
+<details class="card danger">
+  <summary>Talebi sil</summary>
+  <p>Silinen talep geri getirilemez.</p>
+  <form method="post" action="/requests/{{.ID}}/delete"><button class="danger">Kalıcı olarak sil</button></form>
+</details>
+{{- end}}
+{{- end}}
+{{end}}

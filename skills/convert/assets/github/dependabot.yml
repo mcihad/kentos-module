@@ -1,0 +1,12 @@
+# Looks every week for newer images in the Dockerfile and newer actions, and opens a pull request for each one.
+# Adapt: add the packages of the application, with gomod, npm, pip, nuget, maven, gradle, or cargo.
+version: 2
+updates:
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

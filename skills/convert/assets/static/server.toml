@@ -1,0 +1,13 @@
+# What a browser may keep. Without these rules, it shows the old pages for a day after an update, and keeps a script
+# such as sw.js for a year.
+[advanced]
+
+[[advanced.headers]]
+source = "**"
+headers = { Cache-Control = "no-store" }
+
+# Adapt: the folder with the files whose names contain a hash. A browser keeps them, but asks each time whether they
+# are still the same.
+[[advanced.headers]]
+source = "/assets/**"
+headers = { Cache-Control = "no-cache" }

@@ -1,0 +1,8 @@
+# Adapt: add every folder with data of this computer, such as uploads, logs, and databases in a file.
+**/bin
+**/obj
+**/.git
+**/.env*
+**/appsettings.Development.json
+Dockerfile
+kentos.*

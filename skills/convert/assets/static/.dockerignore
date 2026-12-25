@@ -1,0 +1,8 @@
+# Adapt: add every folder with data of this computer, such as uploads, logs, and databases in a file.
+**/node_modules
+**/dist
+**/.next
+**/.git
+**/.env*
+Dockerfile
+kentos.*

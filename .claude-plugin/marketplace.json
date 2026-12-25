@@ -1,0 +1,12 @@
+{
+  "name": "kentos",
+  "description": "KentOS için modül hazırlayanların araçları.",
+  "owner": { "name": "KentOS" },
+  "plugins": [
+    {
+      "name": "kentos-module",
+      "source": "./",
+      "description": "KentOS modülleri hazırlar: Bir fikirden yeni bir uygulama yazar, var olan bir uygulamayı hangi dilde olursa olsun modüle çevirir, modülü denetler ve dener, modüllerden katalog oluşturur."
+    }
+  ]
+}

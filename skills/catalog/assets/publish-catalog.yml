@@ -1,0 +1,46 @@
+# Checks the modules in the folder "modules" and publishes them as one catalog with GitHub Pages.
+name: Publish the catalog
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: catalog-${{ github.ref }}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build the catalog
+        env:
+          CATALOG_NAME: Örnek modüller # Adapt
+        run: |
+          mkdir site
+          node .github/kentos/kentos-module.mjs catalog modules --name "$CATALOG_NAME" --output site/index.json
+      - if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  publish:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5

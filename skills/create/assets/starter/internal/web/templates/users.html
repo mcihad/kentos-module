@@ -1,0 +1,37 @@
+{{define "title"}}Kullanıcılar{{end}}
+{{define "content"}}
+{{- with .Data}}
+{{- with .Password}}
+<p class="notice" role="status">Tek kullanımlık parola: <code>{{.}}</code> Bunu kullanıcıya şimdi iletin, çünkü bir daha gösterilmez. İlk oturumda kendi parolasını seçecek.</p>
+{{- end}}
+<div class="table">
+  <table>
+    <thead><tr><th>Adı soyadı</th><th>Kullanıcı adı</th><th>Yetki</th><th>Durum</th><th>İşlemler</th></tr></thead>
+    <tbody>
+      {{- range .Users}}
+      <tr>
+        <td>{{.Name}}</td>
+        <td>{{.Login}}</td>
+        <td>{{if .IsAdmin}}Yönetici{{else}}Kullanıcı{{end}}</td>
+        <td>{{if .Active}}Açık{{else}}Kapalı{{end}}</td>
+        <td class="actions">
+          {{- if ne .ID $.User.ID}}
+          <form method="post" action="/users/{{.ID}}/password"><button class="quiet">Yeni parola ver</button></form>
+          <form method="post" action="/users/{{.ID}}/{{if .Active}}close{{else}}open{{end}}"><button class="quiet">{{if .Active}}Hesabı kapat{{else}}Hesabı aç{{end}}</button></form>
+          {{- end}}
+        </td>
+      </tr>
+      {{- end}}
+    </tbody>
+  </table>
+</div>
+<form class="card narrow" method="post" action="/users">
+  <h2>Kullanıcı ekle</h2>
+  <label>Adı soyadı <input name="name" value="{{.Name}}" maxlength="100" autocomplete="off" required></label>
+  <label>Kullanıcı adı <input name="login" value="{{.Login}}" pattern="[a-z0-9][a-z0-9._\-]{1,49}" autocomplete="off" autocapitalize="none" required>
+    <small>Küçük İngilizce harfler, rakamlar, nokta, tire ve alt çizgi. Örneğin ayse.yilmaz</small></label>
+  <label class="check"><input type="checkbox" name="admin"{{if .IsAdmin}} checked{{end}}> Yönetici: Bütün talepleri görür ve kullanıcıları yönetir.</label>
+  <button>Ekle</button>
+</form>
+{{- end}}
+{{end}}

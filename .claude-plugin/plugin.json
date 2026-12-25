@@ -1,0 +1,14 @@
+{
+  "name": "kentos-module",
+  "displayName": "KentOS Module Builder",
+  "version": "1.1.0",
+  "description": "Creates modules for KentOS, the control panel with which institutions run applications on their own servers. It writes a new application from an idea, turns an existing one in any language into a module, checks it and tries it with Docker under the limits of KentOS, and collects modules into a catalog.",
+  "author": { "name": "KentOS", "url": "https://github.com/mcihad/kentos-module" },
+  "homepage": "https://github.com/mcihad/kentos-module",
+  "repository": "https://github.com/mcihad/kentos-module",
+  "license": "MIT",
+  "documentationUrl": "https://github.com/mcihad/kentos-module#readme",
+  "supportUrl": "https://github.com/mcihad/kentos-module/issues",
+  "icon": "./.claude-plugin/icon.png",
+  "keywords": ["kentos", "module", "self-hosted", "docker", "distroless", "go", "postgresql", "turkish"]
+}

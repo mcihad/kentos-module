@@ -1,0 +1,59 @@
+# Publishes the module when somebody pushes a tag such as v1.2.0: checks kentos.module.json, builds the image, and makes
+# a release whose kentos.module.json names the image with its digest. That file belongs into a catalog.
+name: Publish the module
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write # The release.
+      packages: write # The image.
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Compare the version with the tag
+        run: |
+          version=$(jq --raw-output .version kentos.module.json)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error file=kentos.module.json::The version is $version, but the tag is $GITHUB_REF_NAME."
+            exit 1
+          fi
+          image=$(jq --raw-output --arg version "$version" '.image | sub("[$][{]version[}]"; $version)' kentos.module.json)
+          echo "IMAGE=$image" >> "$GITHUB_ENV"
+
+      - name: Check the file
+        run: node .github/kentos/kentos-module.mjs validate .
+
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - uses: docker/build-push-action@v7
+        id: image
+        with:
+          context: .
+          push: true
+          tags: ${{ env.IMAGE }}
+          # Adapt: linux/amd64,linux/arm64 if servers with ARM processors need the module.
+          platforms: linux/amd64
+
+      - name: Make the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DIGEST: ${{ steps.image.outputs.digest }}
+        run: |
+          mkdir "$RUNNER_TEMP/release"
+          jq --arg image "$IMAGE@$DIGEST" '.image = $image' kentos.module.json > "$RUNNER_TEMP/release/kentos.module.json"
+          icon=$(jq --raw-output '.icon // empty' kentos.module.json)
+          if [ -n "$icon" ]; then cp "$icon" "$RUNNER_TEMP/release/"; fi
+          gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP"/release/* --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes

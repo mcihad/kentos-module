@@ -1,0 +1,12 @@
+{{define "title"}}Hesabım{{end}}
+{{define "content"}}
+{{if .User.MustChange}}<p class="notice">Bu parolayı başka biri belirledi. Devam etmek için kendi parolanızı seçin.</p>{{end}}
+<form class="card narrow" method="post" action="/account">
+  <input type="hidden" name="login" value="{{.User.Login}}" autocomplete="username">
+  <label>Şu anki parola <input name="old" type="password" autocomplete="current-password" required></label>
+  <label>Yeni parola <input name="password" type="password" autocomplete="new-password" minlength="{{.Data}}" maxlength="200" required>
+    <small>En az {{.Data}} karakter. Birkaç sözcükten oluşan bir cümle hem güçlüdür hem akılda kalır.</small></label>
+  <label>Yeni parola, bir kez daha <input name="again" type="password" autocomplete="new-password" required></label>
+  <button>Parolayı değiştir</button>
+</form>
+{{end}}

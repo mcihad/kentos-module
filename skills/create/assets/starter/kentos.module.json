@@ -1,0 +1,54 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mcihad/kentos-module/main/schemas/kentos.module.v1.json",
+  "manifestVersion": 1,
+  "id": "talep-takip",
+  "name": "Talep Takip",
+  "description": "Çalışanların taleplerini kaydeder ve durumlarını gösterir.",
+  "category": "application",
+  "icon": "icon.svg",
+  "version": "1.0.0",
+  "repository": "https://github.com/example/talep-takip",
+  "image": "ghcr.io/example/talep-takip:${version}",
+  "requires": {
+    "database": { "kind": "postgresql", "minVersion": "16", "title": "Veritabanı", "description": "Kullanıcılar ve talepler burada durur." }
+  },
+  "env": {
+    "DATABASE_URL": { "value": "${requires.database.uri}" },
+    "PUBLIC_URL": { "value": "${addresses.main.url}" },
+    "TZ": { "value": "Europe/Istanbul" },
+    "GOMEMLIMIT": { "value": "115MiB" },
+    "ADMIN_LOGIN": {
+      "ask": {
+        "title": "İlk yöneticinin kullanıcı adı",
+        "description": "Uygulamada henüz yönetici yoksa bu adla eklenir. Küçük İngilizce harf, rakam, nokta, tire ve alt çizgi içerir.",
+        "type": "text",
+        "pattern": "[a-z0-9][a-z0-9._-]{1,49}",
+        "example": "ayse.yilmaz"
+      }
+    },
+    "ADMIN_PASSWORD": {
+      "ask": {
+        "title": "İlk yöneticinin parolası",
+        "description": "En az 12 karakter. Yönetici ilk oturumda kendi parolasını seçer. Sonradan burada değiştirmek uygulamadaki parolayı değiştirmez.",
+        "type": "secret",
+        "pattern": ".{12,200}"
+      }
+    }
+  },
+  "processes": {
+    "web": {
+      "title": "Web uygulaması",
+      "command": ["serve"],
+      "ports": { "http": { "port": 8080, "protocol": "http" } },
+      "health": { "http": { "port": "http", "path": "/healthz" } },
+      "copies": { "default": 1, "max": 4 },
+      "resources": { "memoryMb": 128, "cpus": 0.5 }
+    }
+  },
+  "tasks": {
+    "migrate": { "title": "Veritabanını hazırla", "process": "web", "command": ["migrate"], "when": "beforeStart" }
+  },
+  "addresses": {
+    "main": { "title": "Uygulama adresi", "process": "web", "port": "http", "defaultSubdomain": "talep" }
+  }
+}

@@ -1,0 +1,8 @@
+{{define "title"}}Oturum aç{{end}}
+{{define "content"}}
+<form class="card login" method="post" action="/login">
+  <label>Kullanıcı adı <input name="login" value="{{.Data}}" autocomplete="username" autocapitalize="none" required autofocus></label>
+  <label>Parola <input name="password" type="password" autocomplete="current-password" required></label>
+  <button>Oturum aç</button>
+</form>
+{{end}}

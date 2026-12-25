@@ -1,0 +1,34 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mcihad/kentos-module/main/schemas/kentos.module.v1.json",
+  "manifestVersion": 1,
+  "id": "ornek-uygulama",
+  "name": "Örnek Uygulama",
+  "description": "Uygulamanın ne işe yaradığını bir iki cümleyle anlatır.",
+  "category": "application",
+  "icon": "icon.svg",
+  "version": "1.0.0",
+  "repository": "https://github.com/example/ornek-uygulama",
+  "image": "ghcr.io/example/ornek-uygulama:${version}",
+  "requires": {
+    "database": { "kind": "postgresql", "minVersion": "16", "title": "Veritabanı" }
+  },
+  "env": {
+    "DATABASE_URL": { "value": "${requires.database.uri}" },
+    "PUBLIC_URL": { "value": "${addresses.main.url}" }
+  },
+  "processes": {
+    "web": {
+      "title": "Web uygulaması",
+      "ports": { "http": { "port": 8080, "protocol": "http" } },
+      "health": { "http": { "port": "http", "path": "/healthz" } },
+      "resources": { "memoryMb": 256, "cpus": 0.5 },
+      "temporary": ["/tmp"]
+    }
+  },
+  "tasks": {
+    "migrate": { "title": "Veritabanını hazırla", "process": "web", "command": ["-m", "app.migrate"], "when": "beforeStart" }
+  },
+  "addresses": {
+    "main": { "title": "Uygulama adresi", "process": "web", "port": "http" }
+  }
+}
