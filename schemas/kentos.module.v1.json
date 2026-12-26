@@ -186,7 +186,7 @@
         "port": { "$ref": "#/definitions/partName", "description": "O süreçteki portun adı." },
         "features": { "$ref": "#/definitions/features", "description": "Hizmetin sundukları; örneğin PostgreSQL eklentileri." },
         "admin": { "$ref": "#/definitions/admin", "description": "Panelin her modüle ayrı bir hesap açarken kullandığı yönetici hesabı." },
-        "token": { "$ref": "#/definitions/secretTemplate", "description": "HTTP hizmetinin istemcilerinin gönderdiği belirteç; örneğin ${env.API_TOKEN}. Boş kalırsa hizmete ulaşan herkes onu kullanabilir." }
+        "token": { "$ref": "#/definitions/secretTemplate", "description": "HTTP hizmetinin istemcilerinin gönderdiği belirteç; örneğin ${env.CLIENT_CODE}. Boş kalırsa hizmete ulaşan herkes onu kullanabilir." }
       },
       "allOf": [
         { "if": { "properties": { "kind": { "enum": ["postgresql", "mysql", "redis", "memcached"] } } }, "then": { "required": ["version"] } },
@@ -204,7 +204,7 @@
       "type": "object", "additionalProperties": false, "required": ["user", "password"],
       "properties": {
         "user": { "allOf": [{ "$ref": "#/definitions/template" }], "minLength": 1, "description": "Yöneticinin kullanıcı adı. Yer tutucu içerebilir." },
-        "password": { "$ref": "#/definitions/secretTemplate", "description": "Yöneticinin parolası, hiç boş kalmayan gizli bir değişkenden: üretilen ya da cevabı zorunlu ve varsayılanı olmayan; örneğin ${env.ADMIN_PASSWORD}." },
+        "password": { "$ref": "#/definitions/secretTemplate", "description": "Yöneticinin parolası, hiç boş kalmayan gizli bir değişkenden: üretilen ya da cevabı zorunlu ve varsayılanı olmayan; örneğin ${env.ADMIN_CODE}." },
         "interface": { "enum": ["minio"], "description": "S3 sunucusunda hesapların nasıl açıldığı. Şimdilik yalnızca minio; Silo da bunu kullanır." }
       }
     },
@@ -264,7 +264,7 @@
       "properties": {
         "value": {
           "allOf": [{ "$ref": "#/definitions/template" }], "maxLength": 20000,
-          "description": "Sabit metin. Yer tutucu içerebilir: ${requires.database.uri}, ${access.staff.uri}, ${env.TOKEN}, ${addresses.main.url}, ${processes.web.host}, ${module.version}, ${installation.code}. $${ yazılırsa ${ kalır."
+          "description": "Sabit metin. Yer tutucu içerebilir: ${requires.database.uri}, ${access.staff.uri}, ${env.NAME}, ${addresses.main.url}, ${processes.web.host}, ${module.version}, ${installation.code}. $${ yazılırsa ${ kalır."
         },
         "generate": { "$ref": "#/definitions/generate", "description": "Panelin ilk kurulumda ürettiği gizli değer." },
         "ask": { "$ref": "#/definitions/ask", "description": "Kurulum sihirbazında yöneticiye sorulan değer." },
