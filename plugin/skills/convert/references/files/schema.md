@@ -7,7 +7,6 @@ It has every field, form, and limit. The rules between two fields are in [the ch
 ```json
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://raw.githubusercontent.com/mcihad/kentos-module/main/schemas/kentos.module.v1.json",
   "title": "KentOS modülü",
   "description": "kentos.module.json: Bir modülün ne olduğunu, nelere ihtiyaç duyduğunu, yöneticiye ne sorduğunu ve nasıl çalıştığını anlatır.",
   "type": "object",

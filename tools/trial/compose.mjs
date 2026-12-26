@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { availableParallelism } from "node:os";
 import { outputs } from "../manifest/outputs.mjs";
 import { resolve } from "../manifest/resolve.mjs";
-import { helperImage, relayTo, serviceFor, sharedData } from "./services.mjs";
+import { helperImage, relay, relayTo, serviceFor, sharedData } from "./services.mjs";
 import { here, ownImage } from "./settings.mjs";
 
 const finished = { condition: "service_completed_successfully" };
@@ -198,7 +198,7 @@ class Trial {
       const own = this.settings.port + this.#ports.size;
       this.#ports.set(target, own);
       this.services[`door-${host}-${port}`] = {
-        image: helperImage, command: [`TCP-LISTEN:${port},fork,reuseaddr`, `TCP:${target}`],
+        image: helperImage, init: true, command: relay(port, host, port),
         networks: ["module", "outside"], ports: [`127.0.0.1:${own}:${port}`],
       };
     }

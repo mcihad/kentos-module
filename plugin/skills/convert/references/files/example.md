@@ -6,7 +6,6 @@ It uses a database, mail, the data of another module, and a public address.
 
 ```json
 {
-  "$schema": "https://raw.githubusercontent.com/mcihad/kentos-module/main/schemas/kentos.module.v1.json",
   "manifestVersion": 1,
   "id": "requests",
   "name": "Başvuru Takip",

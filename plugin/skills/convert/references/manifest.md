@@ -10,7 +10,7 @@
 
 | Field | Meaning |
 | --- | --- |
-| `$schema` | `https://raw.githubusercontent.com/mcihad/kentos-module/main/schemas/kentos.module.v1.json`, so editors check the file |
+| `$schema` | Can be left out. The address of the schema, for an editor that checks the file while somebody writes it. |
 | `manifestVersion` | Always `1` |
 | `id` | Small letters, digits, and hyphens, at most 40 characters, such as `basvuru-takip`. **It can never change**, so ask the developer. |
 | `name`, `description` | At most 60 and 500 characters |

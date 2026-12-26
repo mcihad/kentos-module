@@ -25,7 +25,7 @@ If an existing module fails, begin with [references/problems.md](references/prob
 2. Change the application only where KentOS needs it. It must still start on the computer of a developer as before. So a value that moves into the environment stays as the default if it is neutral, such as a port. An address or an account of one institution moves into a file for development, see [settings](references/container.md#settings).
 3. Find the cause of an error. Never add a privilege, `internet`, or a higher limit only to make it disappear.
 4. Write no password, key, or token into a file, an image, or a log. If the code contains a real one, take it out and say so: it stays in the history of Git, so the developer must replace it.
-5. Nothing leaves the computer without a yes of the developer: no push, no tag, no image in a registry, no release.
+5. Nothing leaves the computer without a yes of the developer: no push, no tag, no image in a registry, no release. And nothing new is installed on it: work with what is there. Docker loads an image only after the developer has seen its name, see [the images](references/trial.md#the-images).
 6. Speak the language of the developer. The texts in `kentos.module.json` are Turkish, short, and clear for an administrator who knows neither the application nor its technology. They say "kurum" and never name an institution.
 7. Say what you did not try. Never report a step as done because it should work.
 
@@ -102,16 +102,13 @@ Then compare the file with your answers from step 1. Each program is a process, 
 
 ## 6. Check the file
 
-Take the first way that this computer offers:
+If the program `kentos` is already on this computer, it checks the file with the same rules as the panel:
 
-1. **KentOS itself.** Its program checks a file without an installation, with the same rules as the panel:
+```bash
+kentos module validate .
+```
 
-   ```bash
-   kentos module validate .
-   ```
-
-2. **The checker for developers.** It is no part of this plugin. A developer can get it from [the repository of the plugin](https://github.com/mcihad/kentos-module#denetleyici), which says how. Ask whether they have it and where it lies. It has the same rules, and its command `trial` also writes the trial of the next step. Never load it yourself: whether a program comes to this computer is their decision.
-3. **By hand,** with [references/check.md](references/check.md). Then **say in the report that no program checked the file,** and name the two ways above.
+Otherwise check it by hand with [references/check.md](references/check.md), and **say in the report that no program checked the file.** The panel checks it again before an installation, so load no program for this.
 
 Repair every message. For each risk, look for a way without it: the table of [privileges](references/manifest.md#privileges) names one, and so does the part about [extensions of PostgreSQL](references/services.md#extensions).
 
@@ -119,7 +116,7 @@ Repair every message. For each risk, look for a way without it: the table of [pr
 
 Read [references/trial.md](references/trial.md). It says how to write the folder `kentos.trial`, with which Docker starts the module and everything that it needs under the limits of KentOS, how to look into the image, which values to change, and what to measure. Always do this if Docker is there. For every error, look into [references/problems.md](references/problems.md) first.
 
-After each change of the application, the Dockerfile, or the manifest, check and try again. At the end, write about twice of the measured memory into `resources`, and remove the trial with its data. The folder can stay on this computer: Git ignores it, because it contains the answers of the trial.
+After each change of the application, the Dockerfile, or the manifest, check and try again. At the end, write about twice of the measured memory into `resources`, and remove the trial with its data and its image. The folder can stay on this computer: Git ignores it, because it contains the answers of the trial.
 
 ## 8. Prepare the publishing
 

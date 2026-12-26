@@ -3,8 +3,11 @@
 import { compareVersions } from "../manifest/version.mjs";
 import { thisComputer } from "./settings.mjs";
 
-/** A small image with "socat" and a few tools, for what stands around the module. */
-export const helperImage = "docker.io/alpine/socat:1.8.1.3";
+/** The official image of Alpine, for what stands around the module. Its "nc" is the relay. */
+export const helperImage = "docker.io/library/alpine:3.25.1";
+
+/** Returns the command of a relay, which starts a program of its own for each connection. */
+export const relay = (port, host, target) => ["nc", "-lk", "-p", String(port), "-e", "nc", host, String(target)];
 
 const account = "kentos_app";
 // An application that puts an address together by itself breaks at one of these signs. An institution can have such a
@@ -53,7 +56,7 @@ export function relayTo(name, { host, port, database, user, password, token, reg
   return {
     services: {
       [name]: {
-        image: helperImage, command: [`TCP-LISTEN:${port},fork,reuseaddr`, `TCP:${host}:${port}`],
+        image: helperImage, init: true, command: relay(port, host, port),
         networks: ["module", "outside"], extra_hosts: [`${thisComputer}:host-gateway`],
       },
     },

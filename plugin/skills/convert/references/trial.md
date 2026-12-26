@@ -4,11 +4,17 @@ The trial starts the finished image with the limits of KentOS and with the servi
 
 ## Write the trial
 
-If the developer has the [checker of KentOS](../SKILL.md#6-check-the-file), its command `trial` writes everything of this part, and names the commands and the addresses. Otherwise write it yourself:
-
 1. Create the folder `kentos.trial` beside `kentos.module.json`. It contains the answers of the trial, so write a `.gitignore` with the single line `*` into it, and look whether `.dockerignore` names `kentos.*`.
 2. Write `compose.yaml` in it from `kentos.module.json`, with the name `kentos-trial-<id>`. [This example](files/trial.md) shows a module that uses every part, and the trial that fits it.
 3. Write it again after each change of the manifest. If something does not work, repair the application or the manifest, never a limit in this file.
+
+### The images
+
+A trial starts programs of others beside the module, such as a database. **Before the first start, show the developer the list of all images that Docker will load,** also those in the `Dockerfile`: the name with its version, who makes it, and what it is for. Wait for their yes. For an image that they do not want, take the one that they name, or leave this service out and say in the report what was not tried.
+
+Four of the images in the table below come from smaller projects, and not from Docker or the maker of the service: `docker.io/pgsty/silo` (a store for S3), `docker.io/axllent/mailpit` (shows mails instead of sending them), `docker.io/pgvector/pgvector`, and `docker.io/postgis/postgis`. Name them on their own.
+
+### The parts
 
 **Each process** is a service with these limits, which are the ones of KentOS. The numbers come from the manifest:
 
@@ -30,7 +36,7 @@ If the developer has the [checker of KentOS](../SKILL.md#6-check-the-file), its 
 
 - **Tasks** before the start are services with the same limits. Each one waits for the former one, and the processes wait for the last one (`service_completed_successfully`). A manual task gets `profiles: [manual]`.
 - **Volumes** belong to root at first. A helper gives each one to the user of the process, as KentOS does. If only the image knows this user, the helper lets everybody write.
-- **Doors:** the network of the module leads nowhere. A small relay with `socat` opens one port on `127.0.0.1` for each address, each health check, and the page of the mails, from 8080 on. If a port is taken, begin with another one.
+- **Doors:** the network of the module leads nowhere. A small relay, the `nc` in the official image `docker.io/library/alpine:3.25.1`, opens one port on `127.0.0.1` for each address, each health check, and the page of the mails, from 8080 on. If a port is taken, begin with another one.
 - **Services** stand in the same network under their name in `requires`. Take exactly `minVersion`, because the trial then proves that this version is enough. Without one, take the version of the catalog of KentOS:
 
 | Kind | Image | Account |
@@ -120,6 +126,7 @@ docker inspect --format '{{.Name}} {{.State.OOMKilled}}' kentos-trial-basvuru-ta
 docker compose --file kentos.trial/compose.yaml stop web
 docker compose --file kentos.trial/compose.yaml up --detach
 docker compose --file kentos.trial/compose.yaml down --volumes
+docker image rm kentos-trial-basvuru-takip
 ```
 
 - **Memory:** repeat the first line in the background **while** the application does its heaviest work, because a program that it starts, such as `pdftotext`, lives only for a moment. Give about twice of the highest number in `memoryMb`. A program that needs hardly any gets 64.
@@ -127,11 +134,11 @@ docker compose --file kentos.trial/compose.yaml down --volumes
 - **End:** `stop` takes a few seconds. If it takes 30, the program does not handle SIGTERM.
 - **Second start:** every `up --detach` starts the tasks again. They must change nothing, and all data are still there.
 - **Time of the start:** if it is more than 30 seconds, write a larger `startSeconds`.
-- `down --volumes` deletes the data of the trial at the end.
+- The last two lines stand at the end: they delete the containers, the data, and the image of the trial.
 
 ## Services
 
-- **An API or a server of the institution** (`http`, `tcp`): leave an optional one out at first. For the others, a relay with `socat` leads to a program on this computer, as in the example. Write a small one that answers like the real server. In a container, this computer is called `host.docker.internal`. On Linux, the program must listen on the address of Docker's bridge, usually `172.17.0.1`, because containers do not reach `127.0.0.1`.
+- **An API or a server of the institution** (`http`, `tcp`): leave an optional one out at first. For the others, the same relay leads to a program on this computer, as in the example. Write a small one that answers like the real server. In a container, this computer is called `host.docker.internal`. On Linux, the program must listen on the address of Docker's bridge, usually `172.17.0.1`, because containers do not reach `127.0.0.1`.
 - **Data of another module** (`access`): write its tables and a few records into `kentos.trial/<name>.sql`, as in the example. The account of the module reads or writes only them.
 - A database prepares itself only once. After a change of `features` or of such an SQL file, remove the trial with `down --volumes`, and start again.
 - `postgis` and `vector` get an image that has the extension. For both together, or for another extension, look for an image that has them.

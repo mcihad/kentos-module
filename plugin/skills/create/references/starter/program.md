@@ -185,7 +185,6 @@ kentos.*
 
 ```json
 {
-  "$schema": "https://raw.githubusercontent.com/mcihad/kentos-module/main/schemas/kentos.module.v1.json",
   "manifestVersion": 1,
   "id": "talep-takip",
   "name": "Talep Takip",

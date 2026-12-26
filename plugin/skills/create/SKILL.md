@@ -25,7 +25,7 @@ The files below `references/` lie in the folder of this skill.
 4. Every rule about who may see or change something stands in the query or in the server, and has a test in which the wrong person tries it.
 5. Write no name, address, or logo of an institution into the code. Another institution will install the same module. What differs is a question of `kentos.module.json`.
 6. Use invented names and data in tests and examples. Never copy real data of people into the repository.
-7. Nothing leaves the computer without a yes: no push, no image in a registry, no release.
+7. Nothing leaves the computer without a yes: no push, no image in a registry, no release. And nothing new is installed on it. Name the images that Docker will load for the database and for the build together with the [plan](#2-plan), and load them only after a yes.
 8. Speak the language of the person. The texts of the application and of `kentos.module.json` are Turkish, say "siz", and need no knowledge of computers.
 9. Say what you did not try. Never report a step as done because it should work.
 
@@ -90,7 +90,7 @@ The starter is a small, complete application: sign-in with roles, users, a list 
 | `Talep Takip` | Its name |
 | `icon.svg` and `internal/web/static/icon.svg` | One simple symbol, the same in both files. It contains only elements that draw, such as `path`: no `style` element, script, picture, or link. |
 
-Then run `go mod tidy`, write a short `README.md` for the next developer, and [start it once](references/application.md#start-it) before you change more. If something fails now, it is not because of your changes. If Go is missing, build and test in a container with the image of the `Dockerfile`, or suggest to install it.
+Then run `go mod tidy`, write a short `README.md` for the next developer, and [start it once](references/application.md#start-it) before you change more. If something fails now, it is not because of your changes. If Go is missing, build and test in a container with the image of the `Dockerfile`.
 
 For a module without pages, write only the command `migrate`, the migrations, `internal/jobs`, and their tests, and let `work` take the place of `serve`, see [jobs](references/application.md#jobs). Its process is a worker: without a port, a health check, an address, and users.
 

@@ -22,7 +22,7 @@ The program reads its settings from the environment. Write them into a file `.en
 | `ADMIN_LOGIN`, `ADMIN_PASSWORD` | An invented name and password for the first administrator |
 | `PORT` | Only if 8080 is taken |
 
-Then `go run ./cmd/app migrate` prepares the tables, `go run ./cmd/app serve` starts the pages on http://localhost:8080, and `go test ./...` runs the tests.
+Then `go run ./cmd/app migrate` prepares the tables, `go run ./cmd/app serve` starts the pages on http://localhost:8080, and `go test ./...` runs the tests. At the end of the work, `docker rm --force --volumes talep-takip-db` removes this database.
 
 ## Rights
 

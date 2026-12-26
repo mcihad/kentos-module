@@ -1,12 +1,11 @@
 # A trial of a module that uses everything
 
-The first file is the module, and the second one the trial that the checker of KentOS wrote for it. Take over only the parts that your module has.
+The first file is the module, and the second one the trial that fits it. Take over only the parts that your module has.
 
 ## `kentos.module.json`
 
 ```json
 {
-  "$schema": "https://raw.githubusercontent.com/mcihad/kentos-module/main/schemas/kentos.module.v1.json",
   "manifestVersion": 1,
   "id": "requests",
   "name": "Başvuru Takip",
@@ -82,7 +81,6 @@ The first file is the module, and the second one the trial that the checker of K
 ## `kentos.trial/compose.yaml`
 
 ```yaml
-# Written by "trial". Change settings.json, and run the command again.
 name: kentos-trial-requests
 services:
   database:
@@ -116,7 +114,7 @@ services:
       bucket-files:
         condition: service_completed_successfully
   bucket-files:
-    image: "docker.io/alpine/socat:1.8.1.3"
+    image: "docker.io/library/alpine:3.25.1"
     entrypoint: [install, "-d", "-o", "65532", "-g", "65532", "/data", "/data/kentos-app"]
     network_mode: none
     volumes: ["files:/data"]
@@ -125,8 +123,9 @@ services:
     image: "docker.io/axllent/mailpit:v1.35.1"
   directory:
     networks: [module, outside]
-    image: "docker.io/alpine/socat:1.8.1.3"
-    command: ["TCP-LISTEN:8180,fork,reuseaddr", "TCP:host.docker.internal:8180"]
+    image: "docker.io/library/alpine:3.25.1"
+    init: true
+    command: [nc, "-lk", "-p", "8180", "-e", nc, host.docker.internal, "8180"]
     extra_hosts: ["host.docker.internal:host-gateway"]
   staff:
     networks: [module]
@@ -144,12 +143,13 @@ services:
       timeout: "5s"
       retries: 90
   door-web-8080:
-    image: "docker.io/alpine/socat:1.8.1.3"
-    command: ["TCP-LISTEN:8080,fork,reuseaddr", "TCP:web:8080"]
+    image: "docker.io/library/alpine:3.25.1"
+    init: true
+    command: [nc, "-lk", "-p", "8080", "-e", nc, web, "8080"]
     networks: [module, outside]
     ports: ["127.0.0.1:8080:8080"]
   owner-index:
-    image: "docker.io/alpine/socat:1.8.1.3"
+    image: "docker.io/library/alpine:3.25.1"
     entrypoint: [chown, "10001:10001", "/volume"]
     network_mode: none
     volumes: ["volume-index:/volume"]
@@ -323,8 +323,9 @@ services:
       timeout: "10s"
       start_period: "120s"
   door-mail-8025:
-    image: "docker.io/alpine/socat:1.8.1.3"
-    command: ["TCP-LISTEN:8025,fork,reuseaddr", "TCP:mail:8025"]
+    image: "docker.io/library/alpine:3.25.1"
+    init: true
+    command: [nc, "-lk", "-p", "8025", "-e", nc, mail, "8025"]
     networks: [module, outside]
     ports: ["127.0.0.1:8081:8025"]
 configs:

@@ -1,6 +1,6 @@
 # The check by hand
 
-For [step 6](../SKILL.md#6-check-the-file), if neither KentOS nor its checker is on this computer. The panel checks every file again before an installation, so a mistake that stays costs time, but does no harm. Write in the report that no program checked the file.
+For [step 6](../SKILL.md#6-check-the-file), if the program `kentos` is not on this computer. The panel checks every file again before an installation, so a mistake that stays costs time, but does no harm. Write in the report that no program checked the file.
 
 First compare each field with [the schema](files/schema.md): its name, its form, and its limits. An unknown field makes the whole file invalid. Then go through what a schema cannot say:
 

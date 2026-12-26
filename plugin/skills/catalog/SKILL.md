@@ -47,7 +47,7 @@ Then write `"image": "ghcr.io/example/basvuru-takip:${version}@sha256:..."`.
 
 First [check each module](../convert/SKILL.md#6-check-the-file) as in step 6 of the skill `convert`, because the panel leaves out a module that is not valid. Repair a mistake at the source of the module, not only in the catalog.
 
-If the program of KentOS is on this computer, it does everything at once, and writes nothing if one module is not valid. The checker for developers has the same command `catalog`:
+If the program of KentOS is already on this computer, it does everything at once, and writes nothing if one module is not valid:
 
 ```bash
 kentos catalog build modules --name "Örnek modüller" --output site/index.json

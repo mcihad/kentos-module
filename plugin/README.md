@@ -14,14 +14,7 @@ Eklenti her modülü panelin kurallarına göre gözden geçirir. Docker varsa m
 
 ## Kurulum
 
-Claude Code içinde bir kez:
-
-```text
-/plugin marketplace add mcihad/kentos-module
-/plugin install kentos-module@kentos
-```
-
-Sonraki sürümler için terminalde `claude plugin update kentos-module@kentos` yazın ve yeni bir oturum açın.
+Eklentiyi Claude'un eklenti dizininden bir kez kurarsınız. Başka bir eklentiye, programa ya da hesaba gerek duymaz.
 
 ## Örnekler
 
@@ -38,7 +31,7 @@ Eklenti yalnız kodun yanıtlamadığı şeyleri sorar, hepsini bir kez ve kendi
 ## Gerekenler
 
 - **Claude Code:** Eklenti orada denendi. Bilgisayarınızdaki klasörle ve Docker ile çalıştığı için Claude'un sohbet ekranı ona uygun değildir.
-- **KentOS programı ya da denetleyici, isteğe bağlı:** Modülün dosyasını panelin kurallarıyla tam olarak denetler. İkisi de yoksa Claude kuralları tek tek kendisi karşılaştırır ve bunu raporunda söyler. Denetleyiciyi [bu deponun sayfasındaki](https://github.com/mcihad/kentos-module#denetleyici) gibi kendiniz edinirsiniz.
+- **KentOS programı, isteğe bağlı:** Bilgisayarınızda zaten kuruluysa modülün dosyasını panelin kurallarıyla tam olarak denetler. Yoksa Claude kuralları tek tek kendisi karşılaştırır ve bunu raporunda söyler.
 - **Docker:** İmajı oluşturmak ve modülü denemek için. Docker yoksa dosyalar yine yazılır, ama modül denenmemiş olur. Eklenti bunu raporunda söyler.
 - **Go:** Yalnız yeni bir uygulamayı Docker olmadan da çalıştırmak ve sınamak için.
 
@@ -47,11 +40,12 @@ Eklenti yalnız kodun yanıtlamadığı şeyleri sorar, hepsini bir kez ve kendi
 Eklenti yalnız yazılardan oluşur: talimatlar ve Claude'un projenize yazdığı örnek dosyalar. İçinde betik, program, kanca (hook) ya da MCP sunucusu yoktur. Hesap ve anahtar istemez, kullanım bilgisi toplamaz.
 
 - **Yazar:** Yalnız çalıştığınız klasöre. Deneme için `kentos.trial` klasörünü oluşturur. Bu klasör denemenin parolalarını içerir ve Git onu yok sayar.
-- **Çalıştırır:** Kendisi hiçbir şey. Claude, Docker'ı ve kullandığınız dilin araçlarını çalıştırır, örneğin `go test`. Bilgisayarınızda varsa `kentos` programını ya da denetleyiciyi de çalıştırır. Bunların hepsi için Claude Code'daki izin ayarlarınız geçerlidir.
-- **İndirir:** Eklentinin kendisi hiçbir şey indirmez. Docker imajları `docker.io`, `gcr.io`, `ghcr.io` ve `mcr.microsoft.com` adreslerinden alır, dilinizin paket yöneticisi de uygulamanızın paketlerini kendi kaynağından.
+- **Çalıştırır:** Kendisi hiçbir şey. Claude, Docker'ı ve kullandığınız dilin araçlarını çalıştırır, örneğin `go test`. Bilgisayarınızda zaten kuruluysa `kentos` programını da çalıştırır. Hiçbir program kurmaz ve kurmanızı istemez. Bunların hepsi için Claude Code'daki izin ayarlarınız geçerlidir.
+- **İndirir:** Eklentinin kendisi hiçbir şey indirmez. Docker, uygulamanızın imajını oluştururken ve denerken başka imajlar indirir. Claude bunların adlarını ve kaynaklarını önce size gösterir, onaylamadığınızı kullanmaz. Dilinizin paket yöneticisi uygulamanızın paketlerini kendi kaynağından alır.
 - **Gönderir:** Hiçbir şey. Yalnız `npm audit` gibi bir araç, uygulamanızın paketlerinde bilinen bir güvenlik açığı olup olmadığını kendi kaynağına sorar.
 - **Açar:** Deneme sırasında, yalnız kendi bilgisayarınızdan ulaşılan bir kapı (`127.0.0.1:8080`).
 - **Yayımlar:** Siz onaylamadan hiçbir şey. Kodunuzu göndermez, imaj yüklemez, sürüm çıkarmaz.
+- **Bırakır:** Bilgisayarınızda kalıcı bir ayar değiştirmez. Denemenin konteynerleri, verileri ve oluşturduğu imaj sonunda silinir. İndirilen imajları Docker sonraki deneme için saklar.
 
 ## Diller
 
@@ -63,8 +57,7 @@ Yeni uygulamalar için başlangıç uygulaması Go ile yazılmıştır. Go, Rust
 | --- | --- |
 | `Cannot connect to the Docker daemon` | Docker'ı başlatın. |
 | `port is already allocated` | Claude'dan denemeyi başka bir kapıyla yeniden hazırlamasını isteyin. |
-| Panel modülü kabul etmiyor ya da modül başlamıyor | Panelin iletisini yapıştırıp nedenini sorun. Önce eklentiyi güncelleyin, çünkü yeni bir KentOS yeni kurallar getirebilir. |
-| Eklentinin eski sürümü çalışıyor | `claude plugin update kentos-module@kentos` yazın ve yeni bir oturum açın. |
+| Panel modülü kabul etmiyor ya da modül başlamıyor | Panelin iletisini yapıştırıp nedenini sorun. Yeni bir KentOS yeni kurallar getirebilir, bu yüzden eklentinin son sürümünü kullandığınıza da bakın. |
 
 Soruları ve hataları [GitHub'da](https://github.com/mcihad/kentos-module/issues) yazabilirsiniz.
 
@@ -84,12 +77,7 @@ KentOS is a control panel with which an institution installs, updates, and backs
 
 The plugin goes through every module with the rules of the panel. If Docker is there, it also tries the module on your computer under the limits of KentOS: without root and without a shell, with read-only files, limited memory, and a closed network.
 
-**Install** it once in Claude Code:
-
-```text
-/plugin marketplace add mcihad/kentos-module
-/plugin install kentos-module@kentos
-```
+**Install** it once from the directory of plugins in Claude. It needs no other plugin, program, or account.
 
 **Examples.** Open Claude Code in an empty folder, or in the folder of your application, and write what you want:
 
@@ -99,17 +87,18 @@ The plugin goes through every module with the rules of the panel. If Docker is t
 - "My module does not start on KentOS. Find out why."
 - "Make a catalog from the modules in this folder."
 
-**It needs** Claude Code, where it was tried, because it works with the folder on your computer. Docker builds and tries the module. Without it, the files are still written, but not tried, and the report says so. Go is needed only to run a new application without Docker. The program of KentOS or [the checker](https://github.com/mcihad/kentos-module#english), which you get yourself, checks the file completely. Without both, Claude compares the rules one by one, and says so in its report.
+**It needs** Claude Code, where it was tried, because it works with the folder on your computer. Docker builds and tries the module. Without it, the files are still written, but not tried, and the report says so. Go is needed only to run a new application without Docker. If the program of KentOS is already on your computer, it checks the file completely. Without it, Claude compares the rules one by one, and says so in its report.
 
 **What the plugin does.** It consists only of texts: instructions, and examples of files that Claude writes into your project. It has no script, no program, no hook, and no MCP server. It asks for no account and no key, and collects nothing about you.
 
 - **It writes** only into the folder in which you work. For the trial, it creates the folder `kentos.trial`, which contains the passwords of the trial and which Git ignores.
-- **It runs** nothing itself. Claude runs Docker and the tools of your language, such as `go test`, and also the program of KentOS or the checker, if you have one. Your permission settings in Claude Code apply to all of this.
-- **It downloads** nothing itself. Docker gets images from `docker.io`, `gcr.io`, `ghcr.io`, and `mcr.microsoft.com`, and the package manager of your language gets the packages of your application from its own source.
+- **It runs** nothing itself. Claude runs Docker and the tools of your language, such as `go test`, and also the program of KentOS, if it is already there. It installs no program, and never asks you to install one. Your permission settings in Claude Code apply to all of this.
+- **It downloads** nothing itself. Docker loads other images while it builds and tries your application. Claude first shows you their names and where they come from, and uses none that you do not accept. The package manager of your language gets the packages of your application from its own source.
 - **It sends** nothing. Only a tool such as `npm audit` asks its own source whether the packages of your application have known weaknesses.
 - **It opens** one port during a trial, which only your own computer reaches (`127.0.0.1:8080`).
 - **It publishes** nothing without your yes: no push, no image in a registry, no release.
+- **It leaves** no lasting change of a setting on your computer. The containers, the data, and the built image of a trial are removed at its end. Docker keeps the images that it loaded for the next trial.
 
-**If something fails:** if Docker does not answer, start it. If a port is already in use, ask for the trial with another one. If the panel refuses a module, update the plugin, paste the message, and ask for the reason. Write other questions and mistakes [on GitHub](https://github.com/mcihad/kentos-module/issues).
+**If something fails:** if Docker does not answer, start it. If a port is already in use, ask for the trial with another one. If the panel refuses a module, paste the message, and ask for the reason. Write other questions and mistakes [on GitHub](https://github.com/mcihad/kentos-module/issues).
 
 **License:** [MIT](LICENSE). You may use the files that the skills copy into your project also without the text of the license. You choose the license of your own application.
